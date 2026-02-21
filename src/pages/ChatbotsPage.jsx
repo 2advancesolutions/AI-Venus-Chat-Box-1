@@ -75,48 +75,91 @@ const ChatbotsPage = () => {
 
   return (
     <div className="chatbots-page">
-      <div className="page-header">
-        <h1>🤖 AI Venus Chat Box</h1>
-        <p>Two intelligent chatbots in conversation</p>
+      <div className="page-container">
+        <header className="page-header">
+          <div className="header-content">
+            <div className="header-icon">
+              <span className="icon-robot">🤖</span>
+              <span className="icon-sparkle">✨</span>
+            </div>
+            <h1 className="page-title">AI Venus Chat Box</h1>
+            <p className="page-subtitle">Experience intelligent conversation between two AI agents</p>
+          </div>
+        </header>
+        
+        {isChatOpen ? (
+          <main className="main-content">
+            <div className="info-banner">
+              <div className="info-icon">💡</div>
+              <div className="info-text">
+                <strong>How it works:</strong> Type your message in Agent Venus 2 (right), 
+                and Agent Venus 1 (left) will respond automatically
+              </div>
+            </div>
+
+            <div className="chatbots-grid">
+              <div className="chatbot-wrapper">
+                <div className="bot-label">
+                  <span className="label-icon">🤖</span>
+                  <span className="label-text">Auto-Response Bot</span>
+                </div>
+                <ChatBot
+                  name="Agent Venus 1"
+                  messages={messages1}
+                  onSendMessage={null}
+                  botNumber={1}
+                  disabled={true}
+                  onClose={null}
+                />
+              </div>
+
+              <div className="chatbot-wrapper">
+                <div className="bot-label active">
+                  <span className="label-icon">👤</span>
+                  <span className="label-text">Your Chat</span>
+                </div>
+                <ChatBot
+                  name="Agent Venus 2"
+                  messages={messages2}
+                  onSendMessage={handleSendMessage2}
+                  botNumber={2}
+                  disabled={false}
+                  onClose={handleCloseChat}
+                />
+              </div>
+            </div>
+          </main>
+        ) : (
+          <div className="chat-closed-container">
+            <div className="closed-message">
+              <div className="closed-icon-wrapper">
+                <div className="closed-icon">💤</div>
+                <div className="closed-circle"></div>
+              </div>
+              <h2 className="closed-title">Chat Session Ended</h2>
+              <p className="closed-description">
+                Both Agent Venus 1 and Agent Venus 2 are now offline.<br/>
+                Start a new conversation anytime!
+              </p>
+              <button className="reopen-button" onClick={handleReopenChat}>
+                <span className="button-icon">🔄</span>
+                <span className="button-text">Start New Conversation</span>
+              </button>
+              <div className="closed-stats">
+                <div className="stat-item">
+                  <div className="stat-number">{messages2.filter(m => m.sender === 'user').length}</div>
+                  <div className="stat-label">Messages Sent</div>
+                </div>
+                <div className="stat-divider"></div>
+                <div className="stat-item">
+                  <div className="stat-number">{messages1.length}</div>
+                  <div className="stat-label">AI Responses</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-      
-      {isChatOpen ? (
-        <>
-          <div className="chatbots-grid">
-            <ChatBot
-              name="Agent Venus 1"
-              messages={messages1}
-              onSendMessage={null}
-              botNumber={1}
-              disabled={true}
-              onClose={null}
-            />
-            <ChatBot
-              name="Agent Venus 2"
-              messages={messages2}
-              onSendMessage={handleSendMessage2}
-              botNumber={2}
-              disabled={false}
-              onClose={handleCloseChat}
-            />
-          </div>
-          
-          <div className="page-footer">
-            <p>💬 Type in Agent Venus 2 (right) - Agent Venus 1 responds automatically</p>
-          </div>
-        </>
-      ) : (
-        <div className="chat-closed-container">
-          <div className="closed-message">
-            <div className="closed-icon">💤</div>
-            <h2>Chats Closed</h2>
-            <p>Both Agent Venus 1 and Agent Venus 2 are now offline</p>
-            <button className="reopen-button" onClick={handleReopenChat}>
-              <span>🔄</span> Reopen Chats
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
