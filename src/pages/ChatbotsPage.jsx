@@ -53,15 +53,6 @@ const ChatbotsPage = () => {
     }
   }, [messages2]);
 
-  const handleSendMessage1 = (text) => {
-    const newMessage = {
-      text,
-      sender: 'user',
-      time: getCurrentTime()
-    };
-    setMessages1(prev => [...prev, newMessage]);
-  };
-
   const handleSendMessage2 = (text) => {
     const newMessage = {
       text,
@@ -82,19 +73,21 @@ const ChatbotsPage = () => {
         <ChatBot
           name="Agent Venus 1"
           messages={messages1}
-          onSendMessage={handleSendMessage1}
+          onSendMessage={null}
           botNumber={1}
+          disabled={true}
         />
         <ChatBot
           name="Agent Venus 2"
           messages={messages2}
           onSendMessage={handleSendMessage2}
           botNumber={2}
+          disabled={false}
         />
       </div>
       
       <div className="page-footer">
-        <p>💬 Agent Venus 1 automatically responds to Agent Venus 2's messages</p>
+        <p>💬 Type in Agent Venus 2 (right) - Agent Venus 1 responds automatically</p>
       </div>
     </div>
   );
