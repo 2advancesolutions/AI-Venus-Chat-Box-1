@@ -23,6 +23,7 @@ const randomTexts = [
 const ChatbotsPage = () => {
   const [messages1, setMessages1] = useState([]);
   const [messages2, setMessages2] = useState([]);
+  const [isChatOpen, setIsChatOpen] = useState(true);
 
   const getCurrentTime = () => {
     const now = new Date();
@@ -62,6 +63,16 @@ const ChatbotsPage = () => {
     setMessages2(prev => [...prev, newMessage]);
   };
 
+  const handleCloseChat = () => {
+    setIsChatOpen(false);
+  };
+
+  const handleReopenChat = () => {
+    setIsChatOpen(true);
+    setMessages1([]);
+    setMessages2([]);
+  };
+
   return (
     <div className="chatbots-page">
       <div className="page-header">
@@ -69,26 +80,43 @@ const ChatbotsPage = () => {
         <p>Two intelligent chatbots in conversation</p>
       </div>
       
-      <div className="chatbots-grid">
-        <ChatBot
-          name="Agent Venus 1"
-          messages={messages1}
-          onSendMessage={null}
-          botNumber={1}
-          disabled={true}
-        />
-        <ChatBot
-          name="Agent Venus 2"
-          messages={messages2}
-          onSendMessage={handleSendMessage2}
-          botNumber={2}
-          disabled={false}
-        />
-      </div>
-      
-      <div className="page-footer">
-        <p>💬 Type in Agent Venus 2 (right) - Agent Venus 1 responds automatically</p>
-      </div>
+      {isChatOpen ? (
+        <>
+          <div className="chatbots-grid">
+            <ChatBot
+              name="Agent Venus 1"
+              messages={messages1}
+              onSendMessage={null}
+              botNumber={1}
+              disabled={true}
+              onClose={null}
+            />
+            <ChatBot
+              name="Agent Venus 2"
+              messages={messages2}
+              onSendMessage={handleSendMessage2}
+              botNumber={2}
+              disabled={false}
+              onClose={handleCloseChat}
+            />
+          </div>
+          
+          <div className="page-footer">
+            <p>💬 Type in Agent Venus 2 (right) - Agent Venus 1 responds automatically</p>
+          </div>
+        </>
+      ) : (
+        <div className="chat-closed-container">
+          <div className="closed-message">
+            <div className="closed-icon">💤</div>
+            <h2>Chats Closed</h2>
+            <p>Both Agent Venus 1 and Agent Venus 2 are now offline</p>
+            <button className="reopen-button" onClick={handleReopenChat}>
+              <span>🔄</span> Reopen Chats
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './ChatBot.css';
 
-const ChatBot = ({ name, messages, onSendMessage, botNumber, disabled = false }) => {
+const ChatBot = ({ name, messages, onSendMessage, botNumber, disabled = false, onClose = null }) => {
   const [inputValue, setInputValue] = useState('');
   const messagesEndRef = useRef(null);
 
@@ -21,12 +21,25 @@ const ChatBot = ({ name, messages, onSendMessage, botNumber, disabled = false })
     }
   };
 
+  const handleClose = () => {
+    if (onClose) {
+      onClose();
+    }
+  };
+
   return (
     <div className={`chatbot-container bot-${botNumber} ${disabled ? 'disabled' : ''}`}>
       <div className="chatbot-header">
         <div className="bot-avatar">{name.charAt(0)}</div>
         <h2>{name}</h2>
         <div className="status-indicator online"></div>
+        {onClose && (
+          <button className="close-button" onClick={handleClose} title="Close chat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        )}
       </div>
       
       <div className="messages-container">
